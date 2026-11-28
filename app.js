@@ -1,0 +1,10 @@
+const translations={
+ ar:{headline:"اشترِ وبِع سيارتك بسهولة",sub:"منصة MAJID AUTO للسيارات الجديدة والمستعملة",addtitle:"أضف إعلان سيارتك",listtitle:"السيارات المعروضة",submit:"نشر الإعلان",empty:"لا توجد إعلانات حالياً"},
+ so:{headline:"Iibso oo iibi gaarigaaga si fudud",sub:"MAJID AUTO — baabuur cusub iyo kuwa la isticmaalay",addtitle:"Ku dar xayeysiiska gaariga",listtitle:"Baabuurta la heli karo",submit:"Daabac xayeysiiska",empty:"Weli xayeysiis ma jiro"},
+ fr:{headline:"Achetez et vendez votre voiture facilement",sub:"MAJID AUTO — véhicules neufs et d’occasion",addtitle:"Ajouter une annonce",listtitle:"Véhicules disponibles",submit:"Publier l’annonce",empty:"Aucune annonce pour le moment"}
+};
+const lang=document.getElementById("lang");
+lang.onchange=()=>{const t=translations[lang.value];for(const k of ["headline","sub","addtitle","listtitle","submit"])document.getElementById(k).textContent=t[k];document.documentElement.dir=lang.value==="ar"?"rtl":"ltr";load();};
+async function load(){const rows=await fetch("/api/listings").then(r=>r.json());const root=document.getElementById("listings");root.innerHTML="";if(!rows.length){root.textContent=translations[lang.value].empty;return;}rows.forEach(x=>{const el=document.createElement("article");el.className="car";el.innerHTML=`${x.image?`<img src="${x.image}">`:""}<h3></h3><p class="price"></p><p></p><small></small>`;el.querySelector("h3").textContent=x.title;el.querySelector(".price").textContent=x.price+" "+x.currency;el.querySelectorAll("p")[1].textContent=x.description;el.querySelector("small").textContent=[x.city,x.phone].filter(Boolean).join(" · ");root.append(el);});}
+document.getElementById("form").onsubmit=async e=>{e.preventDefault();const data=new FormData(e.target);const r=await fetch("/api/listings",{method:"POST",body:data});const out=await r.json();document.getElementById("message").textContent=out.ok?"تم نشر الإعلان / Listing published":(out.error||"حدث خطأ");if(out.ok){e.target.reset();load();}};
+load();

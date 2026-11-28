@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAJID AUTO</title><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand">🚗 MAJID AUTO</div><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="so">Soomaali</option><option value="fr">Français</option></select></header>
+<main><section class="hero"><h1 id="headline">اشترِ وبِع سيارتك بسهولة</h1><p id="sub">منصة MAJID AUTO للسيارات الجديدة والمستعملة</p></section>
+<section class="panel"><h2 id="addtitle">أضف إعلان سيارتك</h2><form id="form" enctype="multipart/form-data">
+<input name="title" id="title" placeholder="اسم السيارة / Car name" required>
+<div class="split"><input name="price" type="number" min="1" placeholder="السعر" required><select name="currency"><option>DJF</option><option>USD</option></select></div>
+<input name="city" placeholder="المدينة / City"><input name="phone" placeholder="رقم الهاتف / Phone">
+<textarea name="description" placeholder="تفاصيل السيارة"></textarea><input name="image" type="file" accept="image/*">
+<button id="submit">نشر الإعلان</button><p id="message"></p></form></section>
+<h2 id="listtitle">السيارات المعروضة</h2><section id="listings" class="grid"></section></main>
+<footer>MAJID AUTO · Djibouti · DJF / USD</footer><script src="/app.js"></script></body></html>
